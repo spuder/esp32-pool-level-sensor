@@ -4,7 +4,7 @@ A DIY pool water level sensor for Home Assistant. It's built to catch winter lea
 
 **[Watch it go together in 3D](https://spuder.github.io/esp32-pool-level-sensor/)**
 
-[![The case and power supply going together inside the waterproof box](docs/img/assembly.gif)](https://spuder.github.io/esp32-pool-level-sensor/)
+[![The case going together, then the box closing and the probe dropping into the pool](docs/img/assembly.gif)](https://spuder.github.io/esp32-pool-level-sensor/)
 
 > [!WARNING]
 > The power supply runs on mains voltage next to a pool. Have an electrician wire the cord, plug it into a GFCI-protected outlet, and keep the mains wires away from the low-voltage side.
@@ -20,11 +20,11 @@ A current outside 3.8–20.5 mA is reported as a probe fault, so a broken wire d
 
 ## Parts
 
-The priced parts come to about $141, without the optional status light. Prices are rough figures from December 2026.
+The priced parts come to about $166, without the optional status light. Prices are rough figures from December 2026.
 
 | Part | Qty | About | Notes | Where |
 |---|---|---|---|---|
-| Submersible level probe, TL-136 type, 0–1 m, 4–20 mA, 24 V | 1 | $45 | Pick a range that covers your depth at the probe. Its cable has a vent tube, so order one long enough to reach the box, or extend it from a small vented junction box. | [Search Amazon](https://www.amazon.com/s?k=TL-136+liquid+level+transmitter+4-20mA+24V) |
+| Submersible level probe, 0–1 m, 4–20 mA, 24 V, 316L, 10 m cable | 1 | $70 | Pick the 1 m range and 10 m cable options. Ask the seller to confirm that the cable is vented, because the listing doesn't say. 316L steel suits a salt-water pool. | [eBay listing](https://www.ebay.com/itm/128263705993?var=429676825167) |
 | ESP32-C3 SuperMini | 1 | $8 | Any clone with the usual 18 × 22.5 mm outline. | [Search Amazon](https://www.amazon.com/s?k=ESP32-C3+SuperMini) |
 | ADS1115 16-bit ADC module | 1 | $6 | Reads the probe signal over I²C. | [Amazon listing](https://www.amazon.com/dp/B0DZSP4CG8) |
 | Mean Well HDR-15-24 power supply | 1 | $19 | 24 V, 0.63 A, 17.5 mm wide. A 100 mm deep supply such as the MDR-20-24 won't fit this box. | [Amazon listing](https://www.amazon.com/HDR-15-24-0-63A-AC-DC-Power-Supply/dp/B0DGTK45RY) |

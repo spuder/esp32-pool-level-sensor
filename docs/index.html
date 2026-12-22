@@ -26,9 +26,11 @@
 <li data-name="Snap on the lid"><button type="button"><span>Snap on the lid<small>On the real thing, connect the 24 V and probe wires first.</small></span></button></li>
 <li data-name="Clip the power supply onto the rail"><button type="button"><span>Clip the power supply onto the rail<small>Hook the top edge over the rail, then push the bottom in.</small></span></button></li>
 <li data-name="Clip the case on beside it"><button type="button"><span>Clip the case on beside it<small>It goes on the same way. A pull tab below the case releases the latch.</small></span></button></li>
+<li data-name="Bring in the probe cable"><button type="button"><span>Bring in the probe cable<small>It comes up through the gland and connects to the screw terminal inside the case.</small></span></button></li>
 <li data-name="Fit the box cover"><button type="button"><span>Fit the box cover<small>Both front noses pass through the breaker slot.</small></span></button></li>
 <li data-name="Clip in the slot blank"><button type="button"><span>Clip in the slot blank<small>It covers the empty part of the slot.</small></span></button></li>
 <li data-name="Close the door"><button type="button"><span>Close the door<small>The case and supply stay visible through the smoked window.</small></span></button></li>
+<li data-name="Lower the probe into the pool"><button type="button"><span>Lower the probe into the pool<small>It hangs just above the floor. The water level shown is an example.</small></span></button></li>
 </ol>
 </div>
 <div class="stage" id="stage">
@@ -37,7 +39,7 @@
 <div class="wait">Loading the 3D model…</div>
 <img class="poster" src="img/assembled.jpg" alt="The orange case and grey power supply side by side inside the open waterproof box" loading="lazy">
 <div class="float"><button class="btn pale" id="follow" type="button" hidden>Reset the view</button><button class="btn pale" id="door" type="button" hidden>Open the door</button></div>
-<div class="bar"><button class="btn" id="play" type="button">Play</button><input id="scrub" type="range" min="0" max="24.5" step="0.01" value="0" aria-label="Position in the animation"><span id="caption" aria-live="off"></span></div>
+<div class="bar"><button class="btn" id="play" type="button">Play</button><input id="scrub" type="range" min="0" max="38" step="0.01" value="0" aria-label="Position in the animation"><span id="caption" aria-live="off"></span></div>
 </div>
 </header>
 <main>
@@ -62,9 +64,9 @@
 <g font-size="15"><text x="112" y="108">250 mA fuse</text><text x="290" y="100">red</text><text x="290" y="232">black</text><text x="305" y="323">150 Ω, 0.1%</text><text x="495" y="316">100 nF</text><text x="640" y="131">5 V</text><text x="655" y="257">A0</text><text x="703" y="227" text-anchor="end">3V3</text><text x="768" y="219" text-anchor="end">SDA</text><text x="834" y="219">SCL</text><text x="768" y="237" text-anchor="end">GPIO5</text><text x="834" y="237">GPIO6</text><text x="792" y="345">GND and ADDR</text></g></svg></div>
 <p>All grounds join together. Set the buck converter to 5 V with a meter before you connect the ESP32. Pin order varies between clones, so go by the names printed on your boards.</p></section>
 <section id="parts"><h2>Parts</h2>
-<p>The priced parts come to about $141, without the optional status light. Prices are rough figures from December 2026.</p>
+<p>The priced parts come to about $166, without the optional status light. Prices are rough figures from December 2026.</p>
 <div class="scroll"><table class="bom"><thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col" class="n">About</th><th scope="col">Where</th></tr></thead><tbody>
-<tr><td>Submersible level probe, TL-136 type, 0–1 m, 4–20 mA, 24 V<small>Pick a range that covers your depth at the probe. Its cable has a vent tube, so order one long enough to reach the box, or extend it from a small vented junction box.</small></td><td>1</td><td class="n">$45</td><td><a href="https://www.amazon.com/s?k=TL-136+liquid+level+transmitter+4-20mA+24V">Search Amazon</a></td></tr>
+<tr><td>Submersible level probe, 0–1 m, 4–20 mA, 24 V, 316L, 10 m cable<small>Pick the 1 m range and 10 m cable options. Ask the seller to confirm that the cable is vented, because the listing doesn&#x27;t say. 316L steel suits a salt-water pool.</small></td><td>1</td><td class="n">$70</td><td><a href="https://www.ebay.com/itm/128263705993?var=429676825167">eBay listing</a></td></tr>
 <tr><td>ESP32-C3 SuperMini<small>Any clone with the usual 18 × 22.5 mm outline.</small></td><td>1</td><td class="n">$8</td><td><a href="https://www.amazon.com/s?k=ESP32-C3+SuperMini">Search Amazon</a></td></tr>
 <tr><td>ADS1115 16-bit ADC module<small>Reads the probe signal over I²C.</small></td><td>1</td><td class="n">$6</td><td><a href="https://www.amazon.com/dp/B0DZSP4CG8">Amazon listing</a></td></tr>
 <tr><td>Mean Well HDR-15-24 power supply<small>24 V, 0.63 A, 17.5 mm wide. A 100 mm deep supply such as the MDR-20-24 won&#x27;t fit this box.</small></td><td>1</td><td class="n">$19</td><td><a href="https://www.amazon.com/HDR-15-24-0-63A-AC-DC-Power-Supply/dp/B0DGTK45RY">Amazon listing</a></td></tr>
