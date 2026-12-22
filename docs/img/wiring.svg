@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="350" viewBox="10 30 930 350" role="img" aria-labelledby="wt" font-family="Barlow, sans-serif" font-size="16" fill="#0c3038">
+<rect x="10" y="30" width="930" height="350" fill="#f4f9f9"/><title id="wt">Wiring: the 24 volt supply feeds the probe and the buck converter through a fuse. The probe's black wire goes to a 150 ohm shunt to ground, then through 27 kilohms to ADS1115 input A0, with 100 nanofarads to ground. The ADS1115 connects to the ESP32-C3 over I2C on GPIO5 and GPIO6.</title>
+<g fill="none" stroke-width="2.5" stroke-linejoin="round">
+<g stroke="#c0392b"><path d="M90 150V50H555V105M280 50V135"/><path d="M620 140H690"/></g>
+<path stroke="#a9450c" d="M712 200V245"/>
+<g stroke="#1d7a45"><path d="M280 205V265V285M280 265H330M410 265H690M470 265V300"/></g>
+<path stroke="#2467b8" d="M780 200V245"/><path stroke="#8a6d00" d="M825 200V245"/>
+<g stroke="#0c3038" stroke-width="2"><path d="M90 220v10M79 230h22M83 235h14M87 240h6"/><path d="M280 350v10M269 360h22M273 365h14M277 370h6"/><path d="M470 330v10M459 340h22M463 345h14M467 350h6"/><path d="M555 175v10M544 185h22M548 190h14M552 195h6"/><path d="M870 170v10M859 180h22M863 185h14M867 190h6"/><path d="M770 325v10M759 335h22M763 340h14M767 345h6"/>
+<path d="M840 170h30M455 306h30M455 316h30M470 316v14M470 300v6"/>
+<rect x="265" y="285" width="30" height="65" fill="#efe9dd"/><rect x="330" y="252" width="80" height="26" fill="#efe9dd"/><rect x="78" y="82" width="24" height="42" rx="4" fill="#efe9dd"/></g></g>
+<g stroke="#0c3038" stroke-width="2"><rect x="25" y="150" width="130" height="70" rx="6" fill="#dfe3e6"/><rect x="215" y="135" width="130" height="70" rx="6" fill="#dcecee"/><rect x="490" y="105" width="130" height="70" rx="6" fill="#cfe0f6"/><rect x="690" y="110" width="150" height="90" rx="6" fill="#d9dee3"/><rect x="690" y="245" width="150" height="80" rx="6" fill="#cfd9f6"/></g>
+<g text-anchor="middle" font-weight="600"><text x="90" y="182">HDR-15-24</text><text x="280" y="167">Level probe</text><text x="555" y="137">Buck converter</text><text x="765" y="162">ESP32-C3</text><text x="765" y="296">ADS1115</text></g>
+<g text-anchor="middle" font-size="15"><text x="90" y="203">24 V DC</text><text x="280" y="188">4–20 mA</text><text x="555" y="158">24 V to 5 V</text><text x="370" y="270">27 kΩ</text></g>
+<g font-size="15"><text x="112" y="108">250 mA fuse</text><text x="290" y="100">red</text><text x="290" y="232">black</text><text x="305" y="323">150 Ω, 0.1%</text><text x="495" y="316">100 nF</text><text x="640" y="131">5 V</text><text x="655" y="257">A0</text><text x="703" y="227" text-anchor="end">3V3</text><text x="768" y="219" text-anchor="end">SDA</text><text x="834" y="219">SCL</text><text x="768" y="237" text-anchor="end">GPIO5</text><text x="834" y="237">GPIO6</text><text x="792" y="345">GND and ADDR</text></g></svg>

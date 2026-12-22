@@ -1,1 +1,99 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ESP32 pool level sensor</title><p style="font:18px system-ui;padding:2rem">ESP32 pool level sensor: the build animation is on its way.</p></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 pool level sensor</title>
+<meta name="description" content="Watch a DIY pool level sensor for Home Assistant go together in 3D, then get the parts list, wiring, print files and ESPHome config.">
+<meta property="og:title" content="ESP32 pool level sensor">
+<meta property="og:description" content="A DIY pool level sensor for Home Assistant, shown going together in 3D.">
+<meta property="og:image" content="https://spuder.github.io/esp32-pool-level-sensor/img/assembled.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8772e'/%3E%3Cpath d='M5 14q5.5-5 11 0t11 0M5 21q5.5-5 11 0t11 0' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<header class="hero">
+<div class="side">
+<h1>ESP32 pool level sensor</h1>
+<p>Tells Home Assistant when your pool is losing water, even with the winter cover on.</p>
+<ol class="steps" id="steps">
+<li data-name="Plug in the ESP32-C3"><button type="button"><span>Plug in the ESP32-C3<small>It sits in sockets on the perf board, with its USB port facing up.</small></span></button></li>
+<li data-name="Plug in the ADS1115"><button type="button"><span>Plug in the ADS1115<small>This chip reads the probe signal. The buck converter and screw terminal are already soldered on.</small></span></button></li>
+<li data-name="Tilt the board into the tray"><button type="button"><span>Tilt the board into the tray<small>Slide the top edge under the two lugs, then lower the bottom edge.</small></span></button></li>
+<li data-name="Snap on the lid"><button type="button"><span>Snap on the lid<small>On the real thing, connect the 24 V and probe wires first.</small></span></button></li>
+<li data-name="Clip the power supply onto the rail"><button type="button"><span>Clip the power supply onto the rail<small>Hook the top edge over the rail, then push the bottom in.</small></span></button></li>
+<li data-name="Clip the case on beside it"><button type="button"><span>Clip the case on beside it<small>It goes on the same way. A pull tab below the case releases the latch.</small></span></button></li>
+<li data-name="Fit the box cover"><button type="button"><span>Fit the box cover<small>Both front noses pass through the breaker slot.</small></span></button></li>
+<li data-name="Clip in the slot blank"><button type="button"><span>Clip in the slot blank<small>It covers the empty part of the slot.</small></span></button></li>
+<li data-name="Close the door"><button type="button"><span>Close the door<small>The case and supply stay visible through the smoked window.</small></span></button></li>
+</ol>
+</div>
+<div class="stage" id="stage">
+<canvas id="view" aria-label="3D animation of the case, power supply and waterproof box going together. Drag to turn it."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div class="wait">Loading the 3D model…</div>
+<img class="poster" src="img/assembled.jpg" alt="The orange case and grey power supply side by side inside the open waterproof box" loading="lazy">
+<div class="float"><button class="btn pale" id="follow" type="button" hidden>Reset the view</button><button class="btn pale" id="door" type="button" hidden>Open the door</button></div>
+<div class="bar"><button class="btn" id="play" type="button">Play</button><input id="scrub" type="range" min="0" max="24.5" step="0.01" value="0" aria-label="Position in the animation"><span id="caption" aria-live="off"></span></div>
+</div>
+</header>
+<main>
+<div class="note" role="note"><p><strong>This is a design, not a finished build.</strong> Nothing has been printed or powered up yet, and the inside of the box is an estimate. Print the tray first and try it on your rail.</p><p><strong>The power supply runs on mains voltage, next to a pool.</strong> Have an electrician wire the cord, plug it into a GFCI-protected outlet, and keep the mains wires away from the low-voltage side.</p></div>
+<section id="how"><h2>How it measures the water</h2>
+<p>A probe near the pool floor senses the weight of the water above it. It sends that as a 4–20 mA current, which holds up well over a long cable. A resistor turns the current into a voltage, the ADS1115 measures it, and the ESP32 reports the depth in centimeters.</p>
+<p>A current outside that range points to a broken wire or a dead probe, so it's reported as a fault instead of a low pool.</p></section>
+<section id="wiring"><h2>Wiring</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Wiring diagram"><svg class="wiring" viewBox="10 30 930 350" role="img" aria-labelledby="wt" font-family="Barlow, sans-serif" font-size="16" fill="#0c3038">
+<title id="wt">Wiring: the 24 volt supply feeds the probe and the buck converter through a fuse. The probe's black wire goes to a 150 ohm shunt to ground, then through 27 kilohms to ADS1115 input A0, with 100 nanofarads to ground. The ADS1115 connects to the ESP32-C3 over I2C on GPIO5 and GPIO6.</title>
+<g fill="none" stroke-width="2.5" stroke-linejoin="round">
+<g stroke="#c0392b"><path d="M90 150V50H555V105M280 50V135"/><path d="M620 140H690"/></g>
+<path stroke="#a9450c" d="M712 200V245"/>
+<g stroke="#1d7a45"><path d="M280 205V265V285M280 265H330M410 265H690M470 265V300"/></g>
+<path stroke="#2467b8" d="M780 200V245"/><path stroke="#8a6d00" d="M825 200V245"/>
+<g stroke="#0c3038" stroke-width="2"><path d="M90 220v10M79 230h22M83 235h14M87 240h6"/><path d="M280 350v10M269 360h22M273 365h14M277 370h6"/><path d="M470 330v10M459 340h22M463 345h14M467 350h6"/><path d="M555 175v10M544 185h22M548 190h14M552 195h6"/><path d="M870 170v10M859 180h22M863 185h14M867 190h6"/><path d="M770 325v10M759 335h22M763 340h14M767 345h6"/>
+<path d="M840 170h30M455 306h30M455 316h30M470 316v14M470 300v6"/>
+<rect x="265" y="285" width="30" height="65" fill="#efe9dd"/><rect x="330" y="252" width="80" height="26" fill="#efe9dd"/><rect x="78" y="82" width="24" height="42" rx="4" fill="#efe9dd"/></g></g>
+<g stroke="#0c3038" stroke-width="2"><rect x="25" y="150" width="130" height="70" rx="6" fill="#dfe3e6"/><rect x="215" y="135" width="130" height="70" rx="6" fill="#dcecee"/><rect x="490" y="105" width="130" height="70" rx="6" fill="#cfe0f6"/><rect x="690" y="110" width="150" height="90" rx="6" fill="#d9dee3"/><rect x="690" y="245" width="150" height="80" rx="6" fill="#cfd9f6"/></g>
+<g text-anchor="middle" font-weight="600"><text x="90" y="182">HDR-15-24</text><text x="280" y="167">Level probe</text><text x="555" y="137">Buck converter</text><text x="765" y="162">ESP32-C3</text><text x="765" y="296">ADS1115</text></g>
+<g text-anchor="middle" font-size="15"><text x="90" y="203">24 V DC</text><text x="280" y="188">4–20 mA</text><text x="555" y="158">24 V to 5 V</text><text x="370" y="270">27 kΩ</text></g>
+<g font-size="15"><text x="112" y="108">250 mA fuse</text><text x="290" y="100">red</text><text x="290" y="232">black</text><text x="305" y="323">150 Ω, 0.1%</text><text x="495" y="316">100 nF</text><text x="640" y="131">5 V</text><text x="655" y="257">A0</text><text x="703" y="227" text-anchor="end">3V3</text><text x="768" y="219" text-anchor="end">SDA</text><text x="834" y="219">SCL</text><text x="768" y="237" text-anchor="end">GPIO5</text><text x="834" y="237">GPIO6</text><text x="792" y="345">GND and ADDR</text></g></svg></div>
+<p>All grounds join together. Set the buck converter to 5 V with a meter before you connect the ESP32. Pin order varies between clones, so go by the names printed on your boards.</p></section>
+<section id="parts"><h2>Parts</h2>
+<p>The priced parts come to about $141, without the optional status light. Prices are rough figures from December 2026.</p>
+<div class="scroll"><table class="bom"><thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col" class="n">About</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td>Submersible level probe, TL-136 type, 0–1 m, 4–20 mA, 24 V<small>Pick a range that covers your depth at the probe. Its cable has a vent tube, so order one long enough to reach the box, or extend it from a small vented junction box.</small></td><td>1</td><td class="n">$45</td><td><a href="https://www.amazon.com/s?k=TL-136+liquid+level+transmitter+4-20mA+24V">Search Amazon</a></td></tr>
+<tr><td>ESP32-C3 SuperMini<small>Any clone with the usual 18 × 22.5 mm outline.</small></td><td>1</td><td class="n">$8</td><td><a href="https://www.amazon.com/s?k=ESP32-C3+SuperMini">Search Amazon</a></td></tr>
+<tr><td>ADS1115 16-bit ADC module<small>Reads the probe signal over I²C.</small></td><td>1</td><td class="n">$6</td><td><a href="https://www.amazon.com/dp/B0DZSP4CG8">Amazon listing</a></td></tr>
+<tr><td>Mean Well HDR-15-24 power supply<small>24 V, 0.63 A, 17.5 mm wide. A 100 mm deep supply such as the MDR-20-24 won&#x27;t fit this box.</small></td><td>1</td><td class="n">$19</td><td><a href="https://www.amazon.com/HDR-15-24-0-63A-AC-DC-Power-Supply/dp/B0DGTK45RY">Amazon listing</a></td></tr>
+<tr><td>Buck converter, 24 V to 5 V<small>Input rated for 28 V or more. Many small ones stop at 24 V.</small></td><td>1</td><td class="n">$4</td><td><a href="https://www.amazon.com/s?k=buck+converter+36V+input+5V+output+module">Search Amazon</a></td></tr>
+<tr><td>Resistor, 150 Ω, 0.1%, 25 ppm or better<small>Turns the loop current into a voltage.</small></td><td>1</td><td class="n">$5</td><td><a href="https://www.amazon.com/s?k=150+ohm+0.1+precision+metal+film+resistor">Search Amazon</a></td></tr>
+<tr><td>Resistor, 27 kΩ, and capacitor, 100 nF<small>Input protection and filter.</small></td><td>1 each</td><td class="n">$6</td><td><a href="https://www.amazon.com/s?k=resistor+capacitor+assortment+kit">Search Amazon</a></td></tr>
+<tr><td>Double-sided perf board, 4 × 6 cm<small>Comes in this mixed set. The tray only fits this size.</small></td><td>1</td><td class="n">$8</td><td><a href="https://a.co/d/0eRmu2XF">Amazon listing</a></td></tr>
+<tr><td>Screw terminal, 4-way, 5.08 mm</td><td>1</td><td class="n">$6</td><td><a href="https://www.amazon.com/s?k=5.08mm+4+pin+PCB+screw+terminal">Search Amazon</a></td></tr>
+<tr><td>Pin headers and sockets, 2.54 mm<small>So the ESP32 and ADS1115 unplug.</small></td><td>1 set</td><td class="n">–</td><td><a href="https://www.amazon.com/s?k=2.54mm+male+female+pin+header+kit">Search Amazon</a></td></tr>
+<tr><td>Inline fuse holder and 250 mA fuse<small>Goes in the +24 V wire.</small></td><td>1</td><td class="n">–</td><td><a href="https://www.amazon.com/s?k=inline+fuse+holder+5x20mm+250mA+fuse">Search Amazon</a></td></tr>
+<tr><td>XINYIELE SH-4WAY waterproof box<small>130 × 200 × 100 mm outside, with the DIN rail and glands.</small></td><td>1</td><td class="n">$18</td><td><a href="https://a.co/d/0dh8q82D">Amazon listing</a></td></tr>
+<tr><td>Breather vent, M12, ePTFE<small>The probe&#x27;s vent tube needs air at outside pressure.</small></td><td>1</td><td class="n">$8</td><td><a href="https://www.amazon.com/s?k=M12+waterproof+breathable+vent+plug">Search Amazon</a></td></tr>
+<tr><td>Indicating silica gel packets<small>Keeps the vent tube dry.</small></td><td>1</td><td class="n">$8</td><td><a href="https://www.amazon.com/s?k=indicating+silica+gel+packets">Search Amazon</a></td></tr>
+<tr><td>PETG filament<small>For the tray, lid and slot blank.</small></td><td>about 50 g</td><td class="n">–</td><td></td></tr>
+<tr><td>Outdoor-rated power cord and hookup wire<small>Sized for the gland and the supply&#x27;s terminals.</small></td><td>as needed</td><td class="n">–</td><td></td></tr>
+<tr><td>Optional: status light, 22 mm, red/green, common anode, 12–24 V<small>The model doesn&#x27;t include it. Needs a 22 mm hole in the box.</small></td><td>1</td><td class="n">$16</td><td><a href="https://a.co/d/00n9oVNP">Amazon listing</a></td></tr>
+<tr><td>Optional: 2 N-MOSFETs, with 100 Ω and 100 kΩ resistors<small>Drives the status light.</small></td><td>2 of each</td><td class="n">$6</td><td><a href="https://www.amazon.com/s?k=2N7000+MOSFET+TO-92">Search Amazon</a></td></tr>
+</tbody></table></div></section>
+<section id="files"><h2>Files</h2>
+<ul class="files">
+<li><a href="https://github.com/spuder/esp32-pool-level-sensor/raw/main/hardware/print-all.3mf">All three prints, 3MF</a><span>Laid out with print settings</span></li>
+<li><a href="https://github.com/spuder/esp32-pool-level-sensor/raw/main/hardware/case-tray.stl">Case tray, STL</a><span>Print this first to test the rail latch</span></li>
+<li><a href="https://github.com/spuder/esp32-pool-level-sensor/raw/main/hardware/case-lid.stl">Case lid, STL</a><span>Snaps onto the tray</span></li>
+<li><a href="https://github.com/spuder/esp32-pool-level-sensor/raw/main/hardware/slot-blank.stl">Slot blank, STL</a><span>Covers the rest of the breaker slot</span></li>
+<li><a href="https://github.com/spuder/esp32-pool-level-sensor/raw/main/hardware/assembly.step">Whole assembly, STEP</a><span>To edit in Fusion 360 or other CAD software</span></li>
+<li><a href="https://github.com/spuder/esp32-pool-level-sensor/blob/main/firmware/pool-level-sensor.yaml">ESPHome config</a><span>Level, low-water and fault alerts, status light</span></li>
+</ul></section>
+</main>
+<footer>MIT license. <a href="https://github.com/spuder/esp32-pool-level-sensor">Source on GitHub</a></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
